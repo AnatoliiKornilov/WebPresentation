@@ -60,11 +60,12 @@
         }
 
         /* Slide backgrounds */
-        .slide-1 { background: var(--gradient); }
+        .slide-1 { background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%); }
         .slide-2 { background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 100%); }
         .slide-3 { background: linear-gradient(135deg, #059669 0%, #047857 100%); }
         .slide-4 { background: linear-gradient(135deg, #7e22ce 0%, #6b21a8 100%); }
         .slide-5 { background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%); }
+        .slide-6 { background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); }
 
         .slide-content {
             max-width: 800px;
@@ -100,6 +101,33 @@
             margin-bottom: 1rem;
             padding-left: 0;
         }
+
+        .api-endpoints {
+            text-align: left;
+            font-size: 1.1rem;
+            margin: 2rem 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .api-endpoints li {
+            margin-bottom: 1rem;
+            padding: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius);
+        }
+
+        .endpoint-method {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .method-post { background: #059669; color: white; }
+        .method-get { background: #2563eb; color: white; }
+        .method-put { background: #f59e0b; color: black; }
+        .method-delete { background: #dc2626; color: white; }
 
         /* Navigation */
         .nav-buttons {
@@ -305,17 +333,50 @@
                     </p>
                 </div>
             </div>
+
+            <!-- Slide 6: API -->
+            <div class="slide slide-6">
+                <div class="slide-content">
+                    <h2 class="slide-title">API Эндпоинты</h2>
+                    
+                    <ul class="api-endpoints">
+                        <li>
+                            <span class="endpoint-method method-post">POST</span>
+                            <strong>/api/auth/register</strong> - Регистрация пользователя
+                        </li>
+                        <li>
+                            <span class="endpoint-method method-post">POST</span>
+                            <strong>/api/auth/login</strong> - Вход в аккаунт
+                        </li>
+                        <li>
+                            <span class="endpoint-method method-post">POST</span>
+                            <strong>/api/auth/logout</strong> - Выход из аккаунта
+                        </li>
+                        <li>
+                            <span class="endpoint-method method-put">PUT</span>
+                            <strong>/api/profile</strong> - Изменение данных профиля
+                        </li>
+                        <li>
+                            <span class="endpoint-method method-post">POST</span>
+                            <strong>/api/projects</strong> - Добавление проекта
+                        </li>
+                        <li>
+                            <span class="endpoint-method method-put">PUT</span>
+                            <strong>/api/projects/:id</strong> - Изменение проекта
+                        </li>
+                        <li>
+                            <span class="endpoint-method method-delete">DELETE</span>
+                            <strong>/api/projects/:id</strong> - Удаление проекта
+                        </li>
+                    </ul>
+                </div>
+            </div>
         </div>
 
         <!-- Navigation Buttons -->
         <div class="nav-buttons">
             <button class="nav-btn" onclick="previousSlide()">← Назад</button>
             <button class="nav-btn" onclick="nextSlide()">Вперед →</button>
-        </div>
-
-        <!-- Keyboard Shortcuts Hint -->
-        <div class="shortcuts-hint">
-            ← → для навигации • Space для следующего слайда
         </div>
     </div>
 
